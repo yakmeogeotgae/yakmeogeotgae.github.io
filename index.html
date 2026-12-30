@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>약먹었개: 반려동물의 약 복용을 가족이 함께 기록해요</title>
+  <meta name="description" content="강아지도 고양이도, 약 복용을 가족이 함께 기록해요. 누가 언제 먹였는지 모두가 바로 알 수 있어요.">
+  <script>
+    // 화면이 그려지기 전에 정해야 깜빡이지 않는다. 고른 적이 없으면 기기 설정을 따른다
+    (() => {
+      let saved
+      try { saved = localStorage.getItem('yak-theme') } catch {}
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    })()
+  </script>
+  <meta name="theme-color" content="#FF6B57">
+  <link rel="canonical" href="https://yakmeogeotgae.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="약먹었개">
+  <meta property="og:title" content="약먹었개">
+  <meta property="og:description" content="반려동물의 약 복용을 가족이 함께 기록해요.">
+  <meta property="og:url" content="https://yakmeogeotgae.github.io/">
+  <meta property="og:image" content="https://yakmeogeotgae.github.io/assets/logo.png">
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="stylesheet" href="/assets/fonts/pretendard.css">
+  <link rel="stylesheet" href="/assets/fonts/jua.css">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/main.js" defer></script>
+</head>
+<body>
+<div class="si">
+  <main>
+    <!-- 첫 화면 -->
+    <section class="hero">
+      <div class="wrap">
+        <header class="top">
+          <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="34" height="34">약먹었개</a>
+          <div class="top-right">
+            <a class="top-link" href="https://yakmeogeotgae.github.io/legal/support">고객 지원</a>
+            <button class="theme" type="button" aria-label="다크 모드로 바꾸기">
+              <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+              <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
+          </div>
+        </header>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="badge"><i></i>2027년 1월 출시 예정</p>
+          <h1>"약 먹였어?"<br>이제 안 물어봐도 돼요</h1>
+          <p class="hero-lead">강아지도 고양이도, 약 복용을 가족이 함께 기록해요.<br>누가 언제 먹였는지 모두가 바로 알 수 있어요.</p>
+          <div class="actions">
+            <a class="btn btn-white" href="#how">어떻게 도와주나요</a>
+            <a class="btn btn-ghost" href="#try">눌러 보기</a>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="phone back">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="/assets/intro/history-dark.png">
+              <img src="/assets/intro/history.png" alt="" width="780" height="1688">
+            </picture>
+          </div>
+          <div class="phone front">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="/assets/intro/home-dark.png">
+              <img src="/assets/intro/home.png" alt="오늘 화면: 오늘 6개 중 3개를 챙겼어요" width="780" height="1688">
+            </picture>
+          </div>
+          <div class="chip chip-top">
+            <img src="/assets/intro/member_sun.svg" alt="">
+            <span><small>콩이네 · 지금</small><b>누나가 콩이 심장약을 먹였어요</b></span>
+          </div>
+          <div class="chip chip-bottom">
+            <img src="/assets/intro/mascot_happy.svg" alt="">
+            <span><small>콩이네</small><b>8시에 먹일 약이 3개 있어요</b></span>
+          </div>
+          <img class="sticker dog" src="/assets/intro/pet_dog1.svg" alt="">
+          <img class="sticker cat" src="/assets/intro/pet_cat1.svg" alt="">
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 40C240 90 480 90 720 55S1200 0 1440 40V90H0Z"/>
+      </svg>
+    </section>
+
+    <!-- 흐르는 배너: 끊기지 않게 같은 줄을 두 번 둔다 -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>약 먹였어?<img src="/assets/intro/paw.svg" alt=""></span>
+        <span>먹였어요<img src="/assets/intro/paw.svg" alt=""></span>
+        <span>이미 누나가 기록했어요<img src="/assets/intro/paw.svg" alt=""></span>
+        <span>콩이 약 챙겨 주세요<img src="/assets/intro/paw.svg" alt=""></span>
+        <span>8시에 먹일 약이 3개 있어요<img src="/assets/intro/paw.svg" alt=""></span>
+        <span>오늘 다 챙겼어요<img src="/assets/intro/paw.svg" alt=""></span>
+        <span>약 먹였어?<img src="/assets/intro/paw.svg" alt=""></span>
+        <span>먹였어요<img src="/assets/intro/paw.svg" alt=""></span>
+        <span>이미 누나가 기록했어요<img src="/assets/intro/paw.svg" alt=""></span>
+        <span>콩이 약 챙겨 주세요<img src="/assets/intro/paw.svg" alt=""></span>
+        <span>8시에 먹일 약이 3개 있어요<img src="/assets/intro/paw.svg" alt=""></span>
+        <span>오늘 다 챙겼어요<img src="/assets/intro/paw.svg" alt=""></span>
+      </div>
+    </div>
+
+    <!-- 이야기 -->
+    <section class="story">
+      <div class="wrap narrow">
+        <img class="story-mascot reveal" src="/assets/intro/mascot_sleep.svg" alt="">
+        <p class="kicker reveal">우리가 전부인 존재</p>
+        <p class="story-title reveal">우리에게는 하루의 일부,<br><em>반려동물에게는 우리가 전부</em>니까</p>
+        <p class="stanza reveal"><span>우리에게는 가족, 친구, 일이 있지만</span><span>반려동물에게는 우리가 전부예요.</span></p>
+        <p class="stanza reveal"><span>늦게 들어와도, 바빠서 못 놀아줘도</span><span>아무 조건 없이 꼬리를 흔들며 우리를 반겨요.</span></p>
+        <p class="stanza reveal"><span>그리고 반려동물의 시간은 우리보다 훨씬 빠르게 흘러요.</span><span>우리에게는 평범한 하루가, 반려동물에게는 더없이 긴 시간일지 몰라요.</span></p>
+        <p class="stanza reveal"><span>아파도 아프다고 말하지 못하고, 약을 챙겨달라고 하지도 못해요.</span><span>그러니 귀찮은 날에도, 바쁜 날에도 우리가 챙겨야 해요.</span></p>
+        <p class="story-end reveal">"이따 줘야지" 하고 미룬 한 번이<br>나중에는 <mark>오래 남는 후회</mark>가 될 수 있으니까요.</p>
+      </div>
+    </section>
+
+    <!-- 만든 이유 -->
+    <section class="why">
+      <div class="wrap why-grid">
+        <div class="why-text reveal">
+          <p class="kicker">왜 만들었나요</p>
+          <h2>매일 묻던 확인을<br>가족이 함께 쓰는 서비스로</h2>
+          <p>저는 자취를 하고, 반려견은 본가에 있어요. 반려견이 아프면서 귀 약, 눈 약처럼 매일 챙겨야 할 것이 생겼어요.</p>
+          <p>곁에 없으니 할 수 있는 건 가족에게 매일 물어보는 것뿐이었어요.</p>
+          <p>가족도 저도 약을 깜빡하는 일이 많았고, 먹였는지 기억이 안 날 때도 많았어요.</p>
+        </div>
+        <div class="chat reveal" aria-hidden="true">
+          <div class="bubble me">귀 약 넣었어?<br>산책은 시켰어?</div>
+          <div class="bubble other">어… 넣었나?<br>기억이 안 나네</div>
+          <div class="bubble me">앗, 나도 물어보는 걸 깜빡했었어</div>
+          <img src="/assets/intro/pet_dog1.svg" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- 기능. --w, --left, --top은 앱 시안(780x1688)에서 보여 줄 영역이다 -->
+    <section id="how" class="how">
+      <div class="wrap center reveal">
+        <p class="kicker">어떻게 도와주나요</p>
+        <h2 class="huge">기억에 기대지 않아도<br>괜찮아요</h2>
+      </div>
+      <div class="wrap features">
+        <article class="feature reveal coral">
+          <span class="tag">함께 기록</span>
+          <h3>먹였는지 기억 안 나도 돼요</h3>
+          <p>약을 먹이고 기록하면 누가 언제 먹였는지 남고, 가족에게 알림이 가요.</p>
+          <div class="feature-art">
+            <div class="shot" style="--ratio:1.3;--w:100%;--left:0;--top:-117.9487%">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/assets/intro/history-dark.png">
+                <img src="/assets/intro/history.png" alt="누가 몇 시에 먹였는지 남은 기록" width="780" height="1688">
+              </picture>
+            </div>
+          </div>
+          <img class="feature-sticker" src="/assets/intro/member_sun.svg" alt="">
+        </article>
+        <article class="feature reveal yellow">
+          <span class="tag">놓침과 잔소리</span>
+          <h3>깜빡해도 놓치지 않게</h3>
+          <p>약을 먹이지 않으면 가족 모두에게 알려요. 서로 잔소리를 보낼 수도 있어요.</p>
+          <div class="feature-art">
+            <div class="shot" style="--ratio:1.57759;--w:106.5574%;--left:-3.2787%;--top:-66.9399%;--top-dark:-74.0437%">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/assets/intro/missed-dark.png">
+                <img src="/assets/intro/missed.png" alt="놓친 약과 잔소리, 먹였어요 버튼" width="780" height="1688">
+              </picture>
+            </div>
+          </div>
+          <img class="feature-sticker" src="/assets/intro/mascot_sad_sticker.svg" alt="">
+        </article>
+        <article class="feature reveal blue">
+          <span class="tag">중복 방지</span>
+          <h3>두 번 먹이지 않게</h3>
+          <p>두 사람이 거의 동시에 기록해도 먼저 남긴 기록만 남고, 누가 먼저 기록했는지 알려줘요.</p>
+          <div class="feature-art">
+            <div class="shot" style="--ratio:1.2342;--w:117.4699%;--left:-8.7349%;--top:-86.5964%">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/assets/intro/already-dark.png">
+                <img src="/assets/intro/already.png" alt="이미 누나가 기록했어요 안내" width="780" height="1688">
+              </picture>
+            </div>
+          </div>
+          <img class="feature-sticker" src="/assets/intro/member_flower.svg" alt="">
+        </article>
+        <article class="feature reveal green">
+          <span class="tag">기록 달력</span>
+          <h3>지난 기록도 한눈에</h3>
+          <p>기록 달력에서 날짜별로 먹였는지 확인해요.</p>
+          <div class="feature-art">
+            <div class="shot" style="--ratio:1.95;--w:100%;--left:0;--top:-21.7949%">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/assets/intro/history-dark.png">
+                <img src="/assets/intro/history.png" alt="모두 챙긴 날과 놓친 날이 보이는 기록 달력" width="780" height="1688">
+              </picture>
+            </div>
+          </div>
+          <img class="feature-sticker" src="/assets/intro/pet_cat1.svg" alt="">
+        </article>
+      </div>
+    </section>
+
+    <!-- 눌러 보기 -->
+    <section id="try" class="try">
+      <div class="wrap center">
+        <p class="kicker reveal">눌러 보는 예시</p>
+        <h2 class="huge reveal">먹였으면, 한 번만 누르면 돼요</h2>
+        <div class="reveal">
+          <div class="demo">
+            <img class="demo-mascot" src="/assets/intro/mascot_happy_sticker.svg" alt="">
+            <div class="demo-row">
+              <img src="/assets/intro/pet_dog1.svg" alt="">
+              <span><b>심장약 0.5정</b><small>콩이 · 오후 8:00</small></span>
+              <button type="button">먹였어요</button>
+            </div>
+            <p class="demo-toast" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 대상 -->
+    <section class="who">
+      <div class="wrap">
+        <div class="center reveal">
+          <p class="kicker">누구를 위한 서비스인가요</p>
+          <h2 class="huge">함께 돌보는 모두를 위해</h2>
+        </div>
+        <div class="cards">
+          <div class="card reveal coral">
+            <div class="card-art"><img src="/assets/intro/member_sun.svg" alt=""><img src="/assets/intro/member_flower.svg" alt=""><img src="/assets/intro/member_leaf.svg" alt=""></div>
+            <strong>여럿이 함께 돌보는 가족</strong>
+            <span>먹였는지 기억에 기대지 않고 함께 확인하고 싶어요.</span>
+          </div>
+          <div class="card reveal blue">
+            <div class="card-art"><img src="/assets/intro/member_cloud.svg" alt=""><img src="/assets/intro/pet_dog1.svg" alt=""></div>
+            <strong>떨어져 사는 가족</strong>
+            <span>곁에 없어도 오늘 약을 먹었는지 알고 싶어요.</span>
+          </div>
+          <div class="card reveal yellow">
+            <div class="card-art"><img src="/assets/intro/mascot_happy.svg" alt=""></div>
+            <strong>매일 약을 챙기는 보호자</strong>
+            <span>귀 약, 눈 약처럼 챙길 약이 있어요.</span>
+          </div>
+          <div class="card reveal green">
+            <div class="card-art"><img src="/assets/intro/pet_dog2.svg" alt=""><img src="/assets/intro/pet_cat1.svg" alt=""><img src="/assets/intro/pet_cat2.svg" alt=""></div>
+            <strong>여러 반려동물을 키우는 집</strong>
+            <span>반려동물마다 약을 따로 관리해야 해요.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 마무리 -->
+    <section class="end">
+      <div class="wrap center reveal">
+        <img class="end-mascot" src="/assets/intro/mascot_cheer_sticker.svg" alt="">
+        <h2>귀찮은 날에도, 바쁜 날에도<br>함께 챙길 수 있게</h2>
+        <p>2027년 1월 출시 예정이에요. 지금 만들고 있어요.</p>
+        <!-- 출시하면 스토어 링크로 바꾼다 -->
+        <div class="actions">
+          <span class="store"><small>1월 출시 예정</small><b>App Store</b></span>
+          <span class="store"><small>1월 출시 예정</small><b>Google Play</b></span>
+        </div>
+        <small class="end-note">이 페이지의 화면은 앱 디자인 시안이에요.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <nav aria-label="약관과 고객 지원">
+        <a href="https://yakmeogeotgae.github.io/legal/terms">이용약관</a>
+        <a class="strong" href="https://yakmeogeotgae.github.io/legal/privacy">개인정보 처리방침</a>
+        <a href="https://yakmeogeotgae.github.io/legal/account-deletion">계정 삭제</a>
+        <a href="https://yakmeogeotgae.github.io/legal/support">고객 지원</a>
+      </nav>
+      <p>운영자 곽문수 · 문의 <a href="mailto:yakgae123@gmail.com">yakgae123@gmail.com</a></p>
+      <p>© 2026 약먹었개. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
